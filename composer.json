@@ -1,0 +1,30 @@
+{
+    "name": "nexum-core/extension-sdk",
+    "description": "Official MIT SDK, contracts, starter kits, and Zero-CDN manifest validator for building isolated modules and child themes for NEXUM-CORE CMS (PHP 8.5 / Laravel 13 / PostgreSQL).",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "nexum-core",
+        "cms",
+        "laravel",
+        "postgresql",
+        "php85",
+        "zero-cdn",
+        "sdk",
+        "theme-starter"
+    ],
+    "homepage": "https://nexum-core.ru/solutions/agencies",
+    "require": {
+        "php": "^8.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "NexumCore\\Sdk\\": "src/"
+        }
+    },
+    "bin": [
+        "bin/nexum-ext-validate"
+    ],
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

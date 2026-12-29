@@ -1,0 +1,50 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+require_once __DIR__ . '/../src/Contracts/ZeroCdnManifest.php';
+require_once __DIR__ . '/../src/Contracts/NexumExtensionContract.php';
+require_once __DIR__ . '/../src/Validator/ExtensionManifestValidator.php';
+
+use NexumCore\Sdk\Validator\ExtensionManifestValidator;
+
+$target = $argv[1] ?? '';
+if ($target === '' || $target === '-h' || $target === '--help') {
+    fwrite(STDOUT, "Usage: php bin/nexum-ext-validate <module-directory|package.zip>\n");
+    exit($target === '' ? 1 : 0);
+}
+
+$validator = new ExtensionManifestValidator();
+
+if (is_file($target) && str_ends_with(strtolower($target), '.zip')) {
+    $res = $validator->validateZipSafety($target);
+    if (! $res['ok']) {
+        foreach ($res['errors'] as $e) {
+            fwrite(STDERR, "[FAIL] {$e}\n");
+        }
+        exit(1);
+    }
+    fwrite(STDOUT, "[OK] ZIP archive passed Zip-Slip & symlink security checks.\n");
+    exit(0);
+}
+
+$res = $validator->validateDirectory($target);
+foreach ($res['warnings'] as $w) {
+    fwrite(STDOUT, "[WARN] {$w}\n");
+}
+if (! $res['ok']) {
+    foreach ($res['errors'] as $e) {
+        fwrite(STDERR, "[FAIL] {$e}\n");
+    }
+    exit(1);
+}
+
+$m = $res['manifest'];
+fwrite(STDOUT, sprintf(
+    "[OK] Module `%s` v%s passed schema, security & Zero-CDN checks (zero_cdn=%s).\n",
+    $m?->slug ?? 'unknown',
+    $m?->version ?? '0.0.0',
+    ($m?->zeroCdnCompatible ?? false) ? 'true' : 'false'
+));
+exit(0);

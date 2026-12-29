@@ -1,0 +1,24 @@
+/* ==========================================================================
+   NEXUM-CORE Child Theme Starter (OKLCH + HEX · WCAG AAA · Zero-CDN)
+   Переопределяет только бренд-оттенок и радиус поверх nexum-tokens.css.
+   ========================================================================== */
+
+:root,
+[data-theme="light"] {
+  --nx-accent-h: 162;        /* Clinical Emerald (авто-WCAG AAA в OKLCH) */
+  --nx-accent: #0F5C3B;      /* HEX fallback: 8.03:1 с #FFFFFF */
+  --nx-accent-hover: #0B472D;
+  --nx-accent-ink: #0F5C3B;
+  --nx-accent-tint: #ECFDF3;
+  --nx-accent-border: #A7F3D0;
+  --nx-radius-md: 6px;
+}
+
+.dark,
+[data-theme="dark"] {
+  --nx-accent-h: 162;
+  --nx-accent: #0F6B45;
+  --nx-accent-ink: #6EE7B7;  /* 12.8:1 на --nx-surface-1 (#11131B) */
+  --nx-accent-tint: rgba(16, 185, 129, 0.14);
+  --nx-accent-border: rgba(110, 231, 183, 0.34);
+}

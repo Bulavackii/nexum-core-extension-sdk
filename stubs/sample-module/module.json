@@ -1,0 +1,13 @@
+{
+    "slug": "acme-delivery-widget",
+    "name": "ACME Виджет доставки",
+    "version": "1.0.0",
+    "description": "Эталонный изолированный модуль NEXUM-CORE без внешних CDN-зависимостей (MIT starter).",
+    "requires": {
+        "php": ">=8.5",
+        "nexum_core": ">=3.168.0"
+    },
+    "zero_cdn_compatible": true,
+    "external_domains": [],
+    "provider": "Modules\\AcmeDelivery\\Providers\\SampleModuleServiceProvider"
+}

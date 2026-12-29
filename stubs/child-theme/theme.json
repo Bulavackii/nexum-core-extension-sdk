@@ -1,0 +1,11 @@
+{
+    "slug": "clinical-mint-child",
+    "name": "Clinical Mint (Child Theme Starter)",
+    "parent": "nexum-default",
+    "version": "1.0.0",
+    "zero_cdn_compatible": true,
+    "tokens": {
+        "accent_hue": 162,
+        "radius_preset": "crisp"
+    }
+}
